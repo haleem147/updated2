@@ -1,0 +1,1 @@
+// cart.js is intentionally left blank to avoid redeclaration errors. Cart is managed in each page script using localStorage.

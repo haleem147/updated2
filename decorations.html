@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/shared/product.css" />
+    <link rel="stylesheet" href="styles/shared/header.css" />
+  </head>
+  <body>
+    <header class="men-modern-header">
+      <div class="men-header-left">
+        <a href="main.html" class="men-logo">HERA</a>
+      </div>
+      <nav class="men-header-nav">
+        <a href="female.html">Women</a>
+        <a href="cart.html"
+          >Cart <span class="cart-quantity-badge js-cart-quantity">0</span></a
+        >
+        <a href="orders.html">Orders</a>
+        <a href="men.html">Men</a>
+      </nav>
+      <div class="men-header-search">
+        <input
+          class="search-bar"
+          type="search"
+          placeholder="Search products..."
+        />
+      </div>
+    </header>
+    <section class="men-hero-bg accessories-hero-bg">
+      <div class="men-hero-content">
+        <h1 class="men-hero-title">Decorations & Accessories</h1>
+        <p class="men-hero-desc">
+          Transform your space and style with our curated Turkish interior decor
+          and accessories. Shop vases, frames, clocks, and more.
+        </p>
+        <div class="men-hero-actions">
+          <a href="#products" class="men-hero-btn">Shop Now</a>
+        </div>
+      </div>
+    </section>
+    <section class="men-products-section" id="products">
+      <div class="men-products-header">
+        <h2>Browse by Category</h2>
+        <div class="filter-button">
+          <div class="filter-scroll">
+            <button>Vase</button>
+            <button>Frame</button>
+            <button>Clock</button>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid js-products-grid"></div>
+    </section>
+    <script src="data/decoration-product.js"></script>
+    <script src="script/decoration.js"></script>
+    <script src="data/cart.js"></script>
+    <script src="script/cart-checkout.js"></script>
+  </body>
+</html>

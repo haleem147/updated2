@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="styles/shared/header.css" />
+    <link rel="stylesheet" href="styles/shared/product.css" />
+    <style>
+      .header-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+      .orders-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 30px;
+        margin-top: 70px; /* Reduced space for fixed header */
+      }
+      .order-item {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding: 16px 0;
+      }
+      .order-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 18px;
+      }
+      .order-details {
+        flex: 1;
+      }
+      .order-title {
+        font-weight: 600;
+        font-size: 18px;
+      }
+      .order-meta {
+        font-size: 13px;
+        color: #888;
+        margin-top: 2px;
+      }
+      .no-orders {
+        color: gray;
+        text-align: center;
+        margin: 40px 0;
+        font-size: 18px;
+      }
+      .order-progress-bar {
+        margin: 12px 0 0 0;
+      }
+      .progress-circle {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-block;
+        line-height: 22px;
+        font-size: 13px;
+        color: #fff;
+      }
+      .progress-bar-bg {
+        height: 4px;
+        background: #eee;
+        border-radius: 2px;
+        margin: 8px 0 0 0;
+        position: relative;
+      }
+      .progress-bar-fill {
+        height: 4px;
+        background: #27ae60;
+        border-radius: 2px;
+        width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header-container">
+      <div class="left-section">
+        <a href="main.html"><button class="header-button">Home</button></a>
+        <a href="cart.html"><button class="header-button">Cart</button></a>
+      </div>
+      <div class="middle-section">
+        <span style="font-size: 22px; font-weight: 700">Your Orders</span>
+      </div>
+      <div class="right-section"></div>
+    </div>
+    <div class="orders-container" id="orders-container">
+      <!-- Orders will be rendered here -->
+    </div>
+    <script>
+      // Render orders from localStorage
+      const ordersContainer = document.getElementById("orders-container");
+      const driverOrders = JSON.parse(
+        localStorage.getItem("driver_orders") || "[]"
+      );
+      if (driverOrders.length === 0) {
+        ordersContainer.innerHTML =
+          '<div class="no-orders">You have not placed any orders yet.</div>';
+      } else {
+        ordersContainer.innerHTML = driverOrders
+          .map((order) => {
+            // Determine progress step
+            // For demo: if delivered=true, all steps complete; else, only placed complete
+            let step = 1;
+            if (order.collected) step = 2;
+            if (order.delivered) step = 3;
+            // Progress bar HTML
+            const progressBar = `
+              <div class="order-progress-bar" style="margin:12px 0 0 0;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                  <div style="text-align:center;width:33%;display:flex;flex-direction:column;align-items:center;">
+                    <div class="progress-circle" style="width:22px;height:22px;border-radius:50%;background:${
+                      step >= 1 ? "#27ae60" : "#eee"
+                    };color:#fff;display:inline-block;line-height:22px;font-size:13px;">1</div>
+                    <div style="font-size:12px;margin-top:2px;">Placed</div>
+                  </div>
+                  <div style="text-align:center;width:33%;display:flex;flex-direction:column;align-items:center;">
+                    <div class="progress-circle" style="width:22px;height:22px;border-radius:50%;background:${
+                      step >= 2 ? "#27ae60" : "#eee"
+                    };color:#fff;display:inline-block;line-height:22px;font-size:13px;">2</div>
+                    <div style="font-size:12px;margin-top:2px;">Collected</div>
+                  </div>
+                  <div style="text-align:center;width:33%;display:flex;flex-direction:column;align-items:center;">
+                    <div class="progress-circle" style="width:22px;height:22px;border-radius:50%;background:${
+                      step >= 3 ? "#27ae60" : "#eee"
+                    };color:#fff;display:inline-block;line-height:22px;font-size:13px;">3</div>
+                    <div style="font-size:12px;margin-top:2px;">Delivered</div>
+                  </div>
+                </div>
+                <div style="height:4px;background:#eee;border-radius:2px;margin:8px 0 0 0;position:relative;">
+                  <div style="height:4px;background:#27ae60;border-radius:2px;width:${
+                    step * 33.33
+                  }%;"></div>
+                </div>
+              </div>
+            `;
+            return `
+              <div class="order-item">
+                <img class="order-image" src="${order.product_image}" alt="${
+              order.product_name
+            }" />
+                <div class="order-details">
+                  <div class="order-title">${order.product_name}</div>
+                  <div class="order-meta">${order.delivery_date} ${
+              order.delivery_time
+            }</div>
+                  <div class="order-meta">${order.customer_address}</div>
+                  <div class="order-meta">${
+                    order.delivered
+                      ? "Delivered"
+                      : order.collected
+                      ? "Collected"
+                      : "Placed"
+                  }</div>
+                  ${progressBar}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hera collection</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bootstrap-utilities.min.css.map" />
+    <link rel="stylesheet" href="" />
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="main-nav">
+        <div class="nav-brand">
+          <img
+            src="images/IMG-20250720-WA0010.jpg"
+            alt="Hera Collection Logo"
+            class="nav-logo"
+          />
+          <span class="nav-title">Hera Collection</span>
+        </div>
+        <div class="nav-links">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button class="nav-menu-btn" aria-label="Open menu">
+          <span class="nav-menu-icon"></span>
+        </button>
+        <div class="nav-mobile-menu">
+          <button class="nav-menu-exit" aria-label="Close menu">&times;</button>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="men.html" class="nav-link nav-shop">Men</a>
+          <a href="female.html" class="nav-link nav-shop">Women</a>
+          <a href="decorations.html" class="nav-link nav-shop">Decorations</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-bg">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <img
+          src="images/IMG-20250720-WA0010.jpg"
+          alt="Hera Collection Logo"
+          class="hero-logo"
+        />
+        <h1 class="hero-title">Welcome to Hera Collection</h1>
+        <h2 class="hero-subtitle">
+          Home to all your Turkish wears, interior decorations & accessories
+        </h2>
+        <div class="hero-buttons">
+          <a href="men.html"><button class="hero-btn">Shop Men</button></a>
+          <a href="female.html"><button class="hero-btn">Shop Women</button></a>
+          <a href="decorations.html"
+            ><button class="hero-btn">Shop Decorations</button></a
+          >
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section">
+        <h2 class="about-title">About Hera Collection</h2>
+        <p class="about-desc">
+          Hera Collection is your trusted destination for premium Turkish wears,
+          interior decorations, and accessories. We pride ourselves on quality,
+          style, and customer satisfaction. Explore our curated selection for
+          men, women, and home, and experience the elegance of Turkish fashion
+          and design.
+        </p>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="features-section">
+        <div class="feature-card">
+          <h3 class="feature-title">Premium Quality</h3>
+          <p>All products are sourced for durability, comfort, and style.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Fast Delivery</h3>
+          <p>Nationwide delivery within 3-6 days, with real-time tracking.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Secure Payment</h3>
+          <p>Multiple payment options, including secure online checkout.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Customer Support</h3>
+          <p>Friendly support available via phone, WhatsApp, and email.</p>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact-section">
+        <h2 class="contact-title">Contact Us</h2>
+        <div class="contact-details">
+          <p>
+            <strong>Phone:</strong>
+            <a href="tel:+2348012345678" class="contact-link"
+              >+234 8048 666 664</a
+            >
+          </p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:info@heracollection.com" class="contact-link"
+              >info@heracollection.com</a
+            >
+          </p>
+          <p>
+            <strong>WhatsApp:</strong>
+            <a
+              href="https://wa.me/2348048666664"
+              target="_blank"
+              class="contact-link"
+              >Chat on WhatsApp</a
+            >
+          </p>
+          <p>
+            <strong>Branch 1: </strong>Block 134, Phase 2 Site 1, Lagos Street,
+            Kubwa, Abuja.
+          </p>
+          <p>
+            <strong>Branch 2: </strong>Shop No S05, 2nd Floor, H-Medix, by
+            Setraco Gate, 2nd Avenue, Gwarimpa, Abuja.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      &copy; 2025 Hera Collection. All rights reserved.
+    </footer>
+
+    <script>
+      // Responsive nav menu toggle
+      const menuBtn = document.querySelector(".nav-menu-btn");
+      const mobileMenu = document.querySelector(".nav-mobile-menu");
+      const exitBtn = document.querySelector(".nav-menu-exit");
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+        menuBtn.classList.toggle("open");
+      });
+      exitBtn.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuBtn.classList.remove("open");
+      });
+    </script>
+  </body>
+</html>

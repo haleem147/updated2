@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/shared/header.css" />
+    <link rel="stylesheet" href="styles/cart.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+  </head>
+  <body>
+    <div class="header-container">
+      <div class="left-section">
+        <a href="female.html"><button class="header-button">Women</button></a>
+      </div>
+      <div
+        class="driver-dashboard-link-div"
+        style="width: 100%; text-align: right; margin: 8px 0 18px 0"
+      >
+        <a
+          class="driver-dashboard-link"
+          href="driver-dashboard.html"
+          style="
+            color: #27ae60;
+            font-size: 0.98rem;
+            text-decoration: underline dotted;
+            opacity: 0.7;
+          "
+          >Driver Dashboard</a
+        >
+      </div>
+
+      <div class="right-section">
+        <a class="cart-link header-link" href="cart.html">
+          <img class="cart-icon" src="icons/cart-icon.png" />
+          <div class="cart-quantity js-cart-quantity">0</div>
+          <div class="cart-text">Cart</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="page-title">Review your order</div>
+      <div style="margin-bottom: 18px; text-align: center">
+        <input
+          id="cart-search-input"
+          type="search"
+          placeholder="Search cart products..."
+          style="
+            width: 90%;
+            max-width: 400px;
+            padding: 8px 12px;
+            font-size: 1em;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+          "
+        />
+        <div
+          id="cart-suggestions-popup"
+          style="
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 110px;
+            transform: translateX(-50%);
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+            z-index: 3000;
+            max-width: 400px;
+            width: 90%;
+            margin-top: 2px;
+            text-align: left;
+          "
+        ></div>
+      </div>
+      <div class="checkout-grid">
+        <div class="order-summary"></div>
+        <button id="reset-cart-btn" class="reset-cart-btn button-primary">
+          Reset Cart
+        </button>
+        <div class="payment-summary">
+          <!-- Order summary and payment button will be rendered dynamically by cart-checkout.js -->
+        </div>
+      </div>
+      <div
+        class="delivery-section"
+        style="
+          max-width: 500px;
+          margin: 30px auto 0;
+          background: #fff;
+          color: #222;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+          padding: 20px;
+        "
+      >
+        <div style="margin-bottom: 15px">
+          <label
+            ><input
+              type="radio"
+              name="delivery-method"
+              value="delivery"
+              checked
+            />
+            Delivery</label
+          >
+          <label style="margin-left: 20px"
+            ><input type="radio" name="delivery-method" value="pickup" />
+            Pickup</label
+          >
+        </div>
+        <div id="delivery-address-fields">
+          <input
+            id="customer-fullname"
+            type="text"
+            placeholder="Full Name"
+            style="
+              width: 100%;
+              padding: 8px;
+              margin-bottom: 10px;
+              border-radius: 5px;
+              border: 1px solid #ccc;
+            "
+            required
+          />
+          <input
+            id="customer-phone"
+            type="tel"
+            placeholder="Phone Number"
+            style="
+              width: 100%;
+              padding: 8px;
+              margin-bottom: 10px;
+              border-radius: 5px;
+              border: 1px solid #ccc;
+            "
+            required
+          />
+
+          <input
+            type="email"
+            id="customer-email"
+            name="customer-email"
+            placeholder="Email Address"
+            style="
+              width: 100%;
+              padding: 8px;
+              margin-bottom: 10px;
+              border-radius: 5px;
+              border: 1px solid #ccc;
+            "
+            required
+          />
+          <input
+            id="delivery-address"
+            type="text"
+            placeholder="Delivery Address (city, street, or postal code)"
+            style="
+              width: 100%;
+              padding: 8px;
+              margin-bottom: 10px;
+              border-radius: 5px;
+              border: 1px solid #ccc;
+            "
+            required
+          />
+          <input
+            id="delivery-landmark"
+            type="text"
+            placeholder="Landmark or Directions (optional)"
+            style="
+              width: 100%;
+              padding: 8px;
+              margin-bottom: 10px;
+              border-radius: 5px;
+              border: 1px solid #ccc;
+            "
+          />
+          <!-- Delivery date and time fields removed. Will be auto-assigned on order. -->
+        </div>
+        <div id="delivery-tracking" style="margin-top: 15px; display: none">
+          <strong>Delivery Status:</strong>
+          <span id="delivery-status-text">Preparing for dispatch...</span>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="data/male-product.js"></script>
+    <script src="data/female-product.js"></script>
+    <script src="data/decoration-product.js"></script>
+    <script src="script/cart-checkout.js"></script>
+    <script>
+      // Disable payment button until full name and email are filled
+      document.addEventListener("DOMContentLoaded", function () {
+        function checkRequiredFields() {
+          const name = document
+            .getElementById("customer-fullname")
+            .value.trim();
+          const email = document.getElementById("customer-email").value.trim();
+          const payBtn = document.querySelector(".pay-btn, #pay-btn");
+          if (payBtn) {
+            payBtn.disabled = !(name && email);
+          }
+        }
+        const nameInput = document.getElementById("customer-fullname");
+        const emailInput = document.getElementById("customer-email");
+        if (nameInput && emailInput) {
+          nameInput.addEventListener("input", checkRequiredFields);
+          emailInput.addEventListener("input", checkRequiredFields);
+          checkRequiredFields();
+        }
+      });
+    </script>
+  </body>
+</html>
